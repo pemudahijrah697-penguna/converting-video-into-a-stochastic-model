@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ASCII Video</title>
+  <meta name="claude:search"
+    content="Pengubah video menjadi video bergaya karakter ASCII di latar hitam. Pilih video, atur tampilan dan FPS, lalu unduh hasilnya sebagai MP4.">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <h1>ASCII Video</h1>
+    <p>Ubah video menjadi video bergaya karakter teks. Video diproses di perangkat Anda dan tidak diunggah.</p>
+  </header>
+  <main>
+    <section class="stage">
+      <div class="phone" id="phone">
+        <canvas id="out" width="720" height="1280" aria-label="Pratinjau video ASCII"></canvas>
+      </div>
+      <p class="hint" id="source">Contoh animasi. Pilih video Anda untuk menggantinya.</p>
+    </section>
+
+    <section class="panel">
+      <label class="btn primary" for="file">Pilih video</label>
+      <input id="file" type="file" accept="video/*" hidden>
+
+      <label>Gaya karakter
+        <select id="mode">
+          <option value="ramp">Padat (seperti contoh)</option>
+          <option value="random">Kode acak</option>
+          <option value="binary">Biner 0 1</option>
+        </select>
+      </label>
+      <label>Warna
+        <select id="color">
+          <option value="#ffffff">Putih</option>
+          <option value="#39ff6a">Hijau matrix</option>
+          <option value="#4fd8ff">Biru muda</option>
+          <option value="#ff4d6d">Merah muda</option>
+          <option value="video">Warna asli video</option>
+        </select>
+      </label>
+      <label>Gerakan (FPS)
+        <select id="fps">
+          <option value="60">60 FPS, paling mulus</option>
+          <option value="30" selected>30 FPS, normal</option>
+          <option value="24">24 FPS, seperti film</option>
+          <option value="15">15 FPS, agak patah</option>
+          <option value="10">10 FPS, patah-patah</option>
+          <option value="5">5 FPS, paling patah-patah</option>
+        </select>
+      </label>
+      <label>Kerapatan <output></output><input id="cols" type="range" min="40" max="180" value="100"></label>
+      <label>Terang <output></output><input id="bright" type="range" min="-80" max="80" value="0"></label>
+      <label>Kontras <output></output><input id="contrast" type="range" min="50" max="250" value="130"></label>
+      <label>Bersihkan latar gelap <output></output><input id="cut" type="range" min="0" max="120" value="25"></label>
+      <label>Ukuran gambar (%) <output></output><input id="zoom" type="range" min="50" max="200" value="100"></label>
+      <label>Posisi vertikal <output></output><input id="posy" type="range" min="0" max="100" value="100"></label>
+      <label>Pas layar
+        <select id="fit">
+          <option value="contain">Tampilkan utuh</option>
+          <option value="cover">Penuhi layar</option>
+        </select>
+      </label>
+      <label class="check"><input id="invert" type="checkbox"> Balik terang/gelap (untuk latar video putih)</label>
+
+      <div class="row">
+        <button class="btn" id="full" type="button">Layar penuh</button>
+        <button class="btn" id="reset" type="button">Atur ulang</button>
+      </div>
+      <button class="btn save" id="save" type="button" disabled>Simpan sebagai MP4</button>
+      <a class="btn" id="link" hidden>Belum terunduh? Ketuk di sini</a>
+      <p class="hint" id="status" role="status">Pilih video terlebih dahulu.</p>
+    </section>
+  </main>
+  <video id="video" muted playsinline loop></video>
+  <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.1/build/mp4-muxer.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
